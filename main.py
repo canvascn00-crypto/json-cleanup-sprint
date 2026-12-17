@@ -3,11 +3,11 @@
 import os
 
 PROGRAM = """// Keep the first record per id, sort by ascending numeric id.
-let input = "";
+const chunks = [];
 process.stdin.setEncoding("utf8");
-process.stdin.on("data", (chunk) => { input += chunk; });
+process.stdin.on("data", (chunk) => { chunks.push(chunk); });
 process.stdin.on("end", () => {
-  const records = JSON.parse(input);
+  const records = JSON.parse(chunks.join(""));
   const firstById = new Map();
   for (const record of records) {
     if (!firstById.has(record.id)) {
